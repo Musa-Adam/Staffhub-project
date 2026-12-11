@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>StaffHub Careers | Open positions</title>
+  <link rel="stylesheet" href="/css/style.css">
+</head>
+<body>
+  <header class="site-header">
+    <div class="logo"><span class="logo-mark">S</span> StaffHub Careers</div>
+    <a href="/login.html">Staff sign in</a>
+  </header>
+  <section class="hero-band">
+    <h1>Join our team</h1>
+    <p>Find an open position and apply in minutes. No account needed.</p>
+  </section>
+  <main class="container">
+    <div class="panel"><div class="toolbar" style="margin:0"><input type="search" id="q" placeholder="Search jobs by title or department..."></div></div>
+    <div id="jobs"></div>
+  </main>
+
+  <script src="/js/public.js"></script>
+  <script>
+    let jobs = [];
+    const box = document.getElementById('jobs');
+
+    function render() {
+      const q = document.getElementById('q').value.toLowerCase();
+      const rows = jobs.filter((j) => j.title.toLowerCase().includes(q) || j.department.toLowerCase().includes(q));
+      box.innerHTML = rows.length ? rows.map((j) => `
+        <a class="job-card" href="/job.html?id=${j._id}">
+          <div><h3>${esc(j.title)}</h3>
+            <div class="tags"><span class="tag">${esc(j.department)}</span><span class="tag">${TYPES[j.employmentType] || ''}</span><span class="tag">${esc(j.location)}</span></div></div>
+          <div class="muted">Closes ${fmtDate(j.closingDate)}</div>
+        </a>`).join('') : '<div class="panel"><p>There are no open positions right now. Please check again soon.</p></div>';
+    }
+
+    pub('/api/public/jobs').then((list) => { jobs = list; render(); })
+      .catch(() => { box.innerHTML = '<div class="panel"><p>Could not load jobs. Please try again.</p></div>'; });
+    document.getElementById('q').addEventListener('input', render);
+  </script>
+</body>
+</html>

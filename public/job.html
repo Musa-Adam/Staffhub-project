@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>StaffHub Careers | Apply</title>
+  <link rel="stylesheet" href="/css/style.css">
+</head>
+<body>
+  <header class="site-header">
+    <div class="logo"><span class="logo-mark">S</span> StaffHub Careers</div>
+    <a href="/jobs.html">&larr; All jobs</a>
+  </header>
+  <main class="container" style="margin-top:28px">
+    <div class="panel" id="detail"><p class="muted">Loading...</p></div>
+
+    <div class="panel" id="applyBox" style="display:none">
+      <h3>Apply for this job</h3>
+      <p class="muted">You can apply only once per job with the same email address.</p>
+      <form id="applyForm" style="margin-top:18px">
+        <div class="error" id="formError"></div>
+        <div class="grid2">
+          <div class="field"><label for="aName">Full name</label><input id="aName" maxlength="100" required></div>
+          <div class="field"><label for="aEmail">Email</label><input type="email" id="aEmail" maxlength="120" required></div>
+          <div class="field"><label for="aPhone">Phone</label><input id="aPhone" maxlength="30" required></div>
+          <div class="field"><label for="aCv">Link to your CV (optional)</label><input id="aCv" maxlength="300" placeholder="https://..."></div>
+        </div>
+        <div class="field"><label for="aLetter">Cover letter</label>
+          <textarea id="aLetter" style="min-height:130px" maxlength="3000" placeholder="Tell us why you are a good fit (at least 20 characters)" required></textarea></div>
+        <button class="btn btn-auto" id="sendBtn">Submit application</button>
+      </form>
+    </div>
+  </main>
+
+  <script src="/js/public.js"></script>
+  <script>
+    const id = new URLSearchParams(location.search).get('id');
+    const $ = (x) => document.getElementById(x);
+
+    pub('/api/public/jobs/' + encodeURIComponent(id)).then((j) => {
+      document.title = j.title + ' | StaffHub Careers';
+      $('detail').innerHTML = `<div class="job-detail">
+        <h2>${esc(j.title)}</h2>
+        <div class="tags"><span class="tag">${esc(j.department)}</span><span class="tag">${TYPES[j.employmentType] || ''}</span>
+          <span class="tag">${esc(j.location)}</span><span class="tag">Closes ${fmtDate(j.closingDate)}</span></div>
+        <h4>About the job</h4><p class="pre">${esc(j.description)}</p>
+        ${j.requirements ? `<h4>Requirements</h4><p class="pre">${esc(j.requirements)}</p>` : ''}</div>`;
+      $('applyBox').style.display = '';
+    }).catch((e) => {
+      $('detail').innerHTML = `<h3>Job not available</h3><p class="muted">${esc(e.message)}</p><p style="margin-top:12px"><a class="back-link" href="/jobs.html">See open positions</a></p>`;
+    });
+
+    $('applyForm').addEventListener('submit', async (ev) => {
+      ev.preventDefault();
+      $('sendBtn').disabled = true; $('formError').style.display = 'none';
+      try {
+        const r = await pub('/api/public/jobs/' + encodeURIComponent(id) + '/apply', { method: 'POST', body: {
+          fullName: $('aName').value, email: $('aEmail').value, phone: $('aPhone').value,
+          coverLetter: $('aLetter').value, cvLink: $('aCv').value } });
+        $('applyBox').innerHTML = `<div class="success-box"><b>Thank you!</b><br>${esc(r.message)} We will contact you if you are shortlisted.</div>`;
+      } catch (e) {
+        $('formError').textContent = e.message; $('formError').style.display = 'block';
+        $('sendBtn').disabled = false;
+      }
+    });
+  </script>
+</body>
+</html>

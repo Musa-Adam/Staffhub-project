@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>StaffHub | Performance</title>
+  <link rel="stylesheet" href="/css/style.css">
+</head>
+<body>
+  <div class="app">
+    <aside class="sidebar" id="sidebar"></aside>
+    <main class="main">
+      <header class="topbar" id="topbar"></header>
+      <div class="performance-grid">
+        <section class="panel">
+          <div class="performance-heading">
+            <h2>Write a review</h2>
+            <p class="muted">Recognize progress and agree on the next steps with a direct report.</p>
+          </div>
+          <p class="muted performance-empty" id="teamEmpty" hidden>No active direct reports are assigned to your manager profile.</p>
+          <form id="reviewForm" class="performance-form">
+            <div class="error" id="formError" role="alert" aria-live="polite"></div>
+            <div class="field">
+              <label for="employee">Team member</label>
+              <select id="employee" required></select>
+            </div>
+            <div class="field">
+              <label for="period">Review period</label>
+              <input id="period" type="text" maxlength="40" placeholder="e.g. Q4 2026" required>
+            </div>
+            <div class="field">
+              <label for="rating">Overall rating</label>
+              <select id="rating" required>
+                <option value="">Choose a rating</option>
+                <option value="1">1 · Needs improvement</option>
+                <option value="2">2 · Developing</option>
+                <option value="3">3 · Meets expectations</option>
+                <option value="4">4 · Exceeds expectations</option>
+                <option value="5">5 · Exceptional</option>
+              </select>
+            </div>
+            <div class="field">
+              <label for="feedback">Feedback and next steps</label>
+              <textarea id="feedback" maxlength="2000" placeholder="Share specific progress, strengths, and an agreed next step." required></textarea>
+            </div>
+            <button class="btn" id="saveReview" type="submit">Save review</button>
+          </form>
+        </section>
+        <section class="panel">
+          <div class="performance-heading review-heading">
+            <div><h2>Team reviews</h2><p class="muted">Performance history for your active direct reports.</p></div>
+            <span class="count" id="reviewCount"></span>
+          </div>
+          <div class="table-wrap">
+            <table>
+              <thead><tr><th>Team member</th><th>Period</th><th>Rating</th><th>Feedback</th><th>Added</th></tr></thead>
+              <tbody id="reviewRows"><tr><td class="empty" colspan="5">Loading reviews...</td></tr></tbody>
+            </table>
+          </div>
+        </section>
+      </div>
+    </main>
+  </div>
+  <script src="/js/layout.js"></script>
+  <script src="/js/performance.js"></script>
+</body>
+</html>

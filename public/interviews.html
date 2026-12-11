@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>StaffHub | Interviews</title>
+  <link rel="stylesheet" href="/css/style.css">
+</head>
+<body>
+  <div class="app">
+    <aside class="sidebar" id="sidebar"></aside>
+    <main class="main">
+      <header class="topbar" id="topbar"></header>
+
+      <section class="panel" id="shortPanel">
+        <h3>Shortlisted candidates</h3>
+        <p class="muted">Pick a candidate to arrange an interview.</p>
+        <div class="table-wrap" style="margin-top:12px"><table><tbody id="short"></tbody></table></div>
+      </section>
+
+      <section class="panel">
+        <h3>Interviews</h3>
+        <div class="table-wrap" style="margin-top:12px">
+          <table>
+            <thead><tr><th>Candidate</th><th>When (Kampala)</th><th>Type</th><th>Status</th><th class="right">Actions</th></tr></thead>
+            <tbody id="rows"></tbody>
+          </table>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <div class="modal-back" id="schedModal">
+    <form class="modal" id="schedForm">
+      <h3 id="schedTitle"></h3>
+      <div class="error" id="schedError"></div>
+      <div class="field"><label for="sWhen">Date and time</label><input type="datetime-local" id="sWhen" required></div>
+      <div class="field"><label for="sMode">Interview type</label>
+        <select id="sMode"><option value="in_person">In person</option><option value="phone">Phone call</option><option value="video">Video call</option></select></div>
+      <div class="field"><label for="sLoc">Room, phone number or meeting link</label><input id="sLoc" maxlength="200"></div>
+      <div class="field"><label for="sWho">Interviewers</label><input id="sWho" maxlength="200" placeholder="Example: Mary Manager, Grace HR"></div>
+      <div class="modal-actions"><button type="button" class="btn-light" id="schedCancel">Cancel</button><button class="btn btn-auto">Schedule</button></div>
+    </form>
+  </div>
+
+  <div class="modal-back" id="resModal">
+    <form class="modal" id="resForm">
+      <h3 id="resTitle"></h3>
+      <div class="error" id="resError"></div>
+      <div class="field"><label for="rResult">Result</label>
+        <select id="rResult"><option value="recommended">Recommended for an offer</option><option value="not_recommended">Not recommended</option></select></div>
+      <div class="field"><label for="rFeedback">Feedback (required)</label><textarea id="rFeedback" maxlength="1000" required></textarea></div>
+      <div class="modal-actions"><button type="button" class="btn-light" id="resCancel">Cancel</button><button class="btn btn-auto">Save result</button></div>
+    </form>
+  </div>
+
+  <script src="/js/layout.js"></script>
+  <script src="/js/interviews.js"></script>
+</body>
+</html>

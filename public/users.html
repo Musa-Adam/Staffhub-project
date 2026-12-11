@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>StaffHub | Users</title>
+  <link rel="stylesheet" href="/css/style.css">
+</head>
+<body>
+  <div class="app">
+    <aside class="sidebar" id="sidebar"></aside>
+    <main class="main">
+      <header class="topbar" id="topbar"></header>
+
+      <section class="panel">
+        <div class="toolbar">
+          <input type="search" id="search" placeholder="Search name or email...">
+          <select id="roleFilter"><option value="">All roles</option></select>
+          <span class="count" id="count"></span>
+          <button class="btn btn-auto" id="addBtn">+ Add user</button>
+        </div>
+        <div class="table-wrap">
+          <table>
+            <thead><tr><th>User</th><th>Role</th><th>Status</th><th class="right">Actions</th></tr></thead>
+            <tbody id="rows"></tbody>
+          </table>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <!-- Pop-up form for Add / Edit -->
+  <div class="modal-back" id="modal">
+    <form class="modal" id="userForm">
+      <h3 id="modalTitle"></h3>
+      <div class="error" id="formError"></div>
+      <div class="field"><label for="fName">Full name</label><input id="fName" required></div>
+      <div class="field"><label for="fEmail">Email</label><input type="email" id="fEmail" required></div>
+      <div class="field"><label for="fRole">Role</label><select id="fRole"></select></div>
+      <div class="field"><label for="fPass" id="passLabel">Password</label><input type="password" id="fPass" placeholder="At least 8 characters"></div>
+      <div id="staffProfileFields" style="display:none">
+        <p class="muted" style="margin-bottom:14px">A staff profile is needed to submit leave requests. Enter the employee's job details to create and link one.</p>
+        <div class="field"><label for="fDepartment">Department</label><input id="fDepartment"></div>
+        <div class="field"><label for="fJobTitle">Job title</label><input id="fJobTitle"></div>
+        <div class="field"><label for="fStartDate">Start date</label><input type="date" id="fStartDate"></div>
+      </div>
+      <div class="modal-actions">
+        <button type="button" class="btn-light" id="cancel">Cancel</button>
+        <button class="btn btn-auto" id="save">Save</button>
+      </div>
+    </form>
+  </div>
+
+  <script src="/js/layout.js"></script>
+  <script src="/js/users.js"></script>
+</body>
+</html>

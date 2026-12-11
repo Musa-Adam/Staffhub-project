@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>StaffHub | Offboarding</title>
+  <link rel="stylesheet" href="/css/style.css">
+</head>
+<body>
+  <div class="app">
+    <aside class="sidebar" id="sidebar"></aside>
+    <main class="main">
+      <header class="topbar" id="topbar"></header>
+      <section class="panel" id="startPanel" style="display:none">
+        <div class="toolbar">
+          <div><h3>Start offboarding</h3><span class="muted">Create a controlled exit checklist for an active employee.</span></div>
+          <span style="flex:1"></span>
+          <button class="btn btn-auto" id="startBtn">+ Start offboarding</button>
+        </div>
+      </section>
+      <div id="list"></div>
+    </main>
+  </div>
+
+  <div class="modal-back" id="modal">
+    <form class="modal" id="offForm">
+      <h3>Start offboarding</h3>
+      <div class="error" id="formError"></div>
+      <div class="field"><label for="fEmployee">Employee</label><select id="fEmployee" required></select></div>
+      <div class="field"><label for="fLastDay">Last working day</label><input id="fLastDay" type="date" required></div>
+      <div class="field"><label for="fReason">Reason for leaving</label><textarea id="fReason" maxlength="1000" required></textarea></div>
+      <div class="modal-actions">
+        <button type="button" class="btn-light" id="cancel">Cancel</button>
+        <button class="btn btn-auto" id="save">Create checklist</button>
+      </div>
+    </form>
+  </div>
+
+  <script src="/js/layout.js"></script>
+  <script src="/js/offboarding.js"></script>
+</body>
+</html>

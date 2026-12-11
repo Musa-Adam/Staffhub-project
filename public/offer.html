@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>StaffHub Careers | Your job offer</title>
+  <link rel="stylesheet" href="/css/style.css">
+</head>
+<body>
+  <header class="site-header"><div class="logo"><span class="logo-mark">S</span> StaffHub Careers</div></header>
+  <main class="container" style="margin-top:28px;max-width:680px">
+    <div class="panel offer-box" id="box"><p class="muted">Loading...</p></div>
+  </main>
+
+  <script src="/js/public.js"></script>
+  <script>
+    const token = new URLSearchParams(location.search).get('token') || '';
+    const box = document.getElementById('box');
+    const ugx = (n) => 'UGX ' + Number(n).toLocaleString('en-US');
+
+    function show(o) {
+      const open = o.status === 'sent' && !o.expired;
+      const msg = o.expired ? 'The time to answer this offer has passed. Please contact HR.'
+        : o.status === 'accepted' || o.status === 'converted' ? 'You have accepted this offer. HR will contact you about the next steps.'
+        : o.status === 'declined' ? 'You declined this offer.' : '';
+      box.innerHTML = `
+        <h2>Congratulations, ${esc(o.candidateName)}!</h2>
+        <p class="muted">We are pleased to offer you the following position.</p>
+        <div class="kvgrid">
+          <div class="kv"><span>Position</span><b>${esc(o.jobTitle)}</b></div>
+          <div class="kv"><span>Department</span><b>${esc(o.department)}</b></div>
+          <div class="kv"><span>Type</span><b>${TYPES[o.employmentType] || ''}</b></div>
+          <div class="kv"><span>Monthly salary</span><b>${ugx(o.salary)}</b></div>
+          <div class="kv"><span>Start date</span><b>${fmtDate(o.startDate)}</b></div>
+          <div class="kv"><span>Please answer by</span><b>${fmtDate(o.expiresOn)}</b></div>
+        </div>
+        ${o.notes ? `<p class="pre" style="margin-bottom:18px">${esc(o.notes)}</p>` : ''}
+        ${open ? `<div class="offer-actions">
+            <button class="btn btn-auto" id="yes">Accept offer</button>
+            <button class="btn-danger" id="no">Decline offer</button></div>`
+          : `<div class="success-box">${esc(msg)}</div>`}`;
+      if (open) {
+        document.getElementById('yes').onclick = () => { if (confirm('Accept this job offer?')) answer('accepted'); };
+        document.getElementById('no').onclick = () => { const r = prompt('Decline this offer? You may write a short reason (optional):'); if (r !== null) answer('declined', r); };
+      }
+    }
+
+    async function answer(response, reason) {
+      try {
+        const r = await pub('/api/public/offers/' + token + '/respond', { method: 'POST', body: { response, reason } });
+        box.innerHTML = `<div class="success-box"><b>Done.</b><br>${esc(r.message)}</div>`;
+      } catch (e) { alert(e.message); }
+    }
+
+    pub('/api/public/offers/' + encodeURIComponent(token)).then(show)
+      .catch((e) => { box.innerHTML = `<h3>Offer not available</h3><p class="muted">${esc(e.message)}</p>`; });
+  </script>
+</body>
+</html>

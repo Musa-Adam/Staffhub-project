@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>StaffHub | Leave</title>
+  <link rel="stylesheet" href="/css/style.css">
+</head>
+<body>
+  <div class="app">
+    <aside class="sidebar" id="sidebar"></aside>
+    <main class="main">
+      <header class="topbar" id="topbar"></header>
+      <section class="panel">
+        <div class="toolbar">
+          <select id="statusFilter" aria-label="Filter leave requests by status">
+            <option value="">All statuses</option>
+            <option value="pending">Pending</option>
+            <option value="approved">Approved</option>
+            <option value="rejected">Rejected</option>
+            <option value="withdrawn">Withdrawn</option>
+          </select>
+          <span class="count" id="count"></span>
+          <span style="flex:1"></span>
+          <button class="btn btn-auto" id="addBtn">+ Request leave</button>
+        </div>
+        <p class="muted" id="helpText"></p>
+        <div class="table-wrap">
+          <table>
+            <thead><tr><th>Employee</th><th>Leave</th><th>Dates</th><th>Days</th><th>Status</th><th class="right" id="actionHead">Action</th></tr></thead>
+            <tbody id="rows"></tbody>
+          </table>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <div class="modal-back" id="modal">
+    <form class="modal" id="leaveForm">
+      <h3>Request leave</h3>
+      <div class="error" id="formError"></div>
+      <div class="field"><label for="fType">Leave type</label>
+        <select id="fType" required>
+          <option value="annual">Annual</option><option value="sick">Sick</option>
+          <option value="parental">Parental</option><option value="compassionate">Compassionate</option>
+          <option value="unpaid">Unpaid</option><option value="other">Other</option>
+        </select>
+      </div>
+      <div class="grid2">
+        <div class="field"><label for="fStart">First day</label><input id="fStart" type="date" required></div>
+        <div class="field"><label for="fEnd">Last day</label><input id="fEnd" type="date" required></div>
+      </div>
+      <div class="field"><label for="fReason">Reason</label><textarea id="fReason" maxlength="1000" required></textarea></div>
+      <p class="muted">Days are counted inclusively as calendar days. Leave balances and local policy rules are not configured in StaffHub.</p>
+      <div class="modal-actions">
+        <button type="button" class="btn-light" id="cancel">Cancel</button>
+        <button class="btn btn-auto" id="save">Submit request</button>
+      </div>
+    </form>
+  </div>
+
+  <script src="/js/layout.js"></script>
+  <script src="/js/leave.js"></script>
+</body>
+</html>

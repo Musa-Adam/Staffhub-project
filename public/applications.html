@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>StaffHub | Applications</title>
+  <link rel="stylesheet" href="/css/style.css">
+</head>
+<body>
+  <div class="app">
+    <aside class="sidebar" id="sidebar"></aside>
+    <main class="main">
+      <header class="topbar" id="topbar"></header>
+      <section class="panel">
+        <div class="toolbar">
+          <select id="vacSelect" style="min-width:260px"></select>
+          <select id="statusFilter">
+            <option value="">All statuses</option><option value="applied">New</option>
+            <option value="shortlisted">Shortlisted</option><option value="interview">Interview</option><option value="offered">Offer stage</option><option value="hired">Hired</option><option value="rejected">Rejected</option>
+          </select>
+          <span class="count" id="count"></span>
+        </div>
+        <div class="table-wrap">
+          <table>
+            <thead><tr><th>Applicant</th><th>Phone</th><th>Applied</th><th>Status</th><th class="right">Actions</th></tr></thead>
+            <tbody id="rows"></tbody>
+          </table>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <div class="modal-back" id="viewModal">
+    <div class="modal wide">
+      <h3 id="viewTitle"></h3>
+      <div class="kvgrid" id="viewBody"></div>
+      <h4 style="margin:20px 0 6px">Cover letter</h4>
+      <p class="pre" id="viewLetter"></p>
+      <div class="modal-actions"><button class="btn-light" id="closeView">Close</button></div>
+    </div>
+  </div>
+
+  <script src="/js/layout.js"></script>
+  <script src="/js/applications.js"></script>
+</body>
+</html>

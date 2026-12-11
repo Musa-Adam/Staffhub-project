@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>StaffHub | Employees</title>
+  <link rel="stylesheet" href="/css/style.css">
+</head>
+<body>
+  <div class="app">
+    <aside class="sidebar" id="sidebar"></aside>
+    <main class="main">
+      <header class="topbar" id="topbar"></header>
+
+      <section class="panel" id="requestsPanel" style="display:none">
+        <h3>Pending change requests</h3>
+        <p class="muted">Employees asked to change important details. Approve or reject each one.</p>
+        <div id="requests"></div>
+      </section>
+
+      <section class="panel">
+        <div class="toolbar">
+          <input type="search" id="search" placeholder="Search name or number...">
+          <select id="deptFilter"><option value="">All departments</option></select>
+          <span class="count" id="count"></span>
+          <button class="btn btn-auto" id="addBtn">+ Add employee</button>
+        </div>
+        <div class="table-wrap">
+          <table>
+            <thead><tr><th>Employee</th><th>Department</th><th>Manager</th><th>Start date</th><th>Status</th><th class="right">Action</th></tr></thead>
+            <tbody id="rows"></tbody>
+          </table>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <datalist id="deptList"></datalist>
+
+  <!-- HR form -->
+  <div class="modal-back" id="modal">
+    <form class="modal wide" id="empForm">
+      <h3 id="formTitle"></h3>
+      <div class="error" id="formError"></div>
+      <div class="field" id="userField"><label for="fUser">Link to a user account (optional)</label><select id="fUser"></select></div>
+      <div class="grid2">
+        <div class="field"><label for="fName">Legal name</label><input id="fName" required></div>
+        <div class="field"><label for="fDept">Department</label><input id="fDept" list="deptList" required></div>
+        <div class="field"><label for="fTitle">Job title</label><input id="fTitle" required></div>
+        <div class="field"><label for="fManager">Manager</label><select id="fManager"></select></div>
+        <div class="field"><label for="fType">Employment type</label><select id="fType"></select></div>
+        <div class="field"><label for="fStart">Start date</label><input type="date" id="fStart" required></div>
+        <div class="field"><label for="fStatus">Employment status</label><select id="fStatus"><option value="active">Active</option><option value="exited">Exited</option></select></div>
+        <div class="field"><label for="fPhone">Phone</label><input id="fPhone"></div>
+        <div class="field"><label for="fSalary">Monthly salary (UGX)</label><input type="number" min="0" id="fSalary"></div>
+        <div class="field full"><label for="fAddress">Address</label><input id="fAddress"></div>
+        <div class="field"><label for="fBank">Bank name</label><input id="fBank"></div>
+        <div class="field"><label for="fAcc">Account number</label><input id="fAcc"></div>
+        <div class="field"><label for="fNid">National ID</label><input id="fNid"></div>
+        <div class="field"><label for="fEcName">Emergency contact</label><input id="fEcName"></div>
+        <div class="field"><label for="fEcPhone">Emergency phone</label><input id="fEcPhone"></div>
+      </div>
+      <div class="modal-actions">
+        <button type="button" class="btn-light" id="cancel">Cancel</button>
+        <button class="btn btn-auto" id="save">Save</button>
+      </div>
+    </form>
+  </div>
+
+  <!-- Read-only view (Payroll and Line Manager) -->
+  <div class="modal-back" id="viewModal">
+    <div class="modal wide">
+      <h3 id="viewTitle"></h3>
+      <div class="kvgrid" id="viewBody"></div>
+      <div class="modal-actions"><button class="btn-light" id="closeView">Close</button></div>
+    </div>
+  </div>
+
+  <script src="/js/layout.js"></script>
+  <script src="/js/employees.js"></script>
+</body>
+</html>

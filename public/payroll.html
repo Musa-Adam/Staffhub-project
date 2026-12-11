@@ -1,0 +1,27 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>StaffHub | Payroll</title>
+  <link rel="stylesheet" href="/css/style.css">
+</head>
+<body>
+  <div class="app">
+    <aside class="sidebar" id="sidebar"></aside>
+    <main class="main">
+      <header class="topbar" id="topbar"></header>
+      <section class="panel" id="preparePanel" style="display:none">
+        <form class="toolbar" id="runForm">
+          <label for="period"><b>Payroll period</b></label><input id="period" type="month" required>
+          <button class="btn btn-auto" id="createRun">Prepare payroll</button>
+        </form>
+        <p class="muted">Draft amounts start from each active employee’s recorded monthly salary. Review and enter deductions/adjustments before HR approval. This module does not calculate tax, statutory contributions, overtime, or legal entitlements.</p>
+      </section>
+      <div id="runs"></div>
+    </main>
+  </div>
+  <script src="/js/layout.js"></script>
+  <script src="/js/payroll.js"></script>
+</body>
+</html>

@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>StaffHub | Sign in</title>
+  <meta name="theme-color" content="#101a3c">
+  <link rel="stylesheet" href="/css/style.css">
+</head>
+<body>
+  <div class="login-page">
+    <section class="login-hero">
+      <a class="logo" href="/login.html" aria-label="StaffHub home">
+        <span class="logo-mark">S</span><span>StaffHub</span>
+      </a>
+      <div class="hero-content">
+        <div class="hero-copy">
+          <span class="hero-eyebrow"><span></span> PEOPLE, CONNECTED</span>
+          <h1>One place for all your <span>people work.</span></h1>
+          <p>Bring your team’s most important work together, from the first hello to every milestone beyond.</p>
+        </div>
+        <div class="team-visual" aria-label="Illustration of a connected team and employee profiles" role="img">
+          <div class="visual-orbit orbit-one"></div>
+          <div class="visual-orbit orbit-two"></div>
+          <div class="visual-dot dot-one"></div>
+          <div class="visual-dot dot-two"></div>
+          <div class="team-card team-card-left">
+            <span class="person-avatar avatar-coral">AM</span>
+            <span class="person-lines"><i></i><i></i></span>
+            <span class="person-status"></span>
+          </div>
+          <div class="team-card team-card-right">
+            <span class="person-avatar avatar-gold">JN</span>
+            <span class="person-lines"><i></i><i></i></span>
+            <span class="person-status"></span>
+          </div>
+          <div class="team-card team-card-main">
+            <div class="profile-topline"><span>TEAM PROFILE</span><span class="profile-menu">•••</span></div>
+            <div class="profile-avatar">MK</div>
+            <strong>People make it happen.</strong>
+            <span class="profile-caption">Together, better.</span>
+            <div class="profile-confirm" aria-hidden="true">
+              <svg viewBox="0 0 24 24"><path d="m6 12 4 4 8-8"/></svg>
+            </div>
+          </div>
+          <div class="visual-caption"><span class="caption-icon">✳</span><span><b>Built around people</b><small>Every team. Every moment.</small></span></div>
+        </div>
+        <div class="hero-features" aria-label="StaffHub features">
+          <span><b class="feature-symbol">01</b> Talent</span>
+          <span><b class="feature-symbol">02</b> Attendance</span>
+          <span><b class="feature-symbol">03</b> People ops</span>
+        </div>
+      </div>
+      <div class="hero-foot"><span class="secure-mark" aria-hidden="true">✓</span> Secure <i></i> Reliable <i></i> Made for your team <span class="hero-region">UGX &bull; Africa/Kampala time</span></div>
+    </section>
+
+    <section class="login-side">
+      <form class="login-box" id="loginForm" autocomplete="off">
+        <div class="form-heading">
+          <span class="form-kicker">STAFFHUB WORKSPACE</span>
+          <h2>Welcome back</h2>
+          <p class="sub">Sign in to continue to your workspace.</p>
+        </div>
+        <div class="error" id="error" role="alert" aria-live="polite"></div>
+        <div class="field">
+          <label for="email">Email</label>
+          <div class="input-wrap">
+            <svg class="field-icon" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></svg>
+            <input type="email" id="email" name="email" autocomplete="off" placeholder="you@company.ug" required>
+          </div>
+        </div>
+        <div class="field">
+          <label for="password">Password</label>
+          <div class="input-wrap">
+            <svg class="field-icon lock-icon" viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="10" width="16" height="11" rx="2"/><path d="M8 10V7a4 4 0 0 1 8 0v3M12 14v3"/></svg>
+            <input type="password" id="password" name="password" autocomplete="new-password" placeholder="Your password" required>
+            <button class="password-toggle" id="passwordToggle" type="button" aria-label="Show password" aria-pressed="false">
+              <svg class="eye-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7S2 12 2 12Z"/><circle cx="12" cy="12" r="3"/><path class="eye-slash" d="m3 3 18 18"/></svg>
+            </button>
+          </div>
+        </div>
+        <button class="btn" id="btn" type="submit"><span id="btnLabel">Sign in</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14m-6-6 6 6-6 6"/></svg></button>
+        <div class="login-divider"><span>OR</span></div>
+        <p class="jobs-link">Looking for a job? <a href="/jobs.html">View open positions <span aria-hidden="true">&rarr;</span></a></p>
+        <p class="form-foot"><span aria-hidden="true">●</span> Your people, all in one place</p>
+      </form>
+    </section>
+  </div>
+  <script src="/js/login.js"></script>
+</body>
+</html>

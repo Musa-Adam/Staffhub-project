@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>StaffHub | Settings</title>
+  <link rel="stylesheet" href="/css/style.css">
+</head>
+<body>
+  <div class="app">
+    <aside class="sidebar" id="sidebar"></aside>
+    <main class="main">
+      <header class="topbar" id="topbar"></header>
+      <section class="panel">
+        <h3>Account settings</h3>
+        <p>Update the name displayed on your StaffHub account.</p>
+        <form id="nameForm" style="margin-top:16px; max-width:480px">
+          <div class="field">
+            <label for="name">Display name</label>
+            <input id="name" name="name" autocomplete="name" required>
+          </div>
+          <button class="btn btn-auto" type="submit">Save name</button>
+        </form>
+      </section>
+    </main>
+  </div>
+  <script src="/js/layout.js"></script>
+  <script src="/js/settings.js"></script>
+</body>
+</html>

@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>StaffHub | Attendance</title>
+  <link rel="stylesheet" href="/css/style.css">
+</head>
+<body>
+  <div class="app">
+    <aside class="sidebar" id="sidebar"></aside>
+    <main class="main">
+      <header class="topbar" id="topbar"></header>
+      <section class="panel" id="clockPanel" style="display:none">
+        <div class="toolbar">
+          <div><h3 id="clockStatus">Loading today’s attendance…</h3><span class="muted" id="clockDate"></span></div>
+          <span style="flex:1"></span>
+          <button class="btn btn-auto" id="clockIn">Clock in</button>
+          <button class="btn btn-auto" id="clockOut">Clock out</button>
+        </div>
+      </section>
+      <section class="panel">
+        <div class="toolbar">
+          <label>From <input id="from" type="date"></label>
+          <label>To <input id="to" type="date"></label>
+          <button class="btn btn-auto" id="filter">Filter</button>
+          <span class="count" id="count"></span>
+        </div>
+        <div class="table-wrap">
+          <table>
+            <thead><tr><th>Employee</th><th>Date</th><th>Clock in</th><th>Clock out</th><th>Hours</th></tr></thead>
+            <tbody id="rows"></tbody>
+          </table>
+        </div>
+        <p class="muted" style="margin-top:14px">Clock times are recorded in the system’s local time zone (Africa/Kampala). Attendance records are not automatically used to calculate pay.</p>
+      </section>
+    </main>
+  </div>
+  <script src="/js/layout.js"></script>
+  <script src="/js/attendance.js"></script>
+</body>
+</html>

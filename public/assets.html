@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>StaffHub | Assets</title>
+  <link rel="stylesheet" href="/css/style.css">
+</head>
+<body>
+  <div class="app">
+    <aside class="sidebar" id="sidebar"></aside>
+    <main class="main">
+      <header class="topbar" id="topbar"></header>
+      <section class="panel">
+        <div class="toolbar">
+          <select id="statusFilter" aria-label="Filter assets">
+            <option value="">All statuses</option><option value="available">Available</option>
+            <option value="assigned">Assigned</option><option value="maintenance">Maintenance</option><option value="retired">Retired</option>
+          </select>
+          <span class="count" id="count"></span>
+          <span style="flex:1"></span>
+          <button class="btn btn-auto" id="addBtn">+ Add asset</button>
+        </div>
+        <div class="table-wrap"><table>
+          <thead><tr><th>Asset</th><th>Category</th><th>Serial no.</th><th>Assigned to</th><th>Status</th><th class="right">Action</th></tr></thead>
+          <tbody id="rows"></tbody>
+        </table></div>
+      </section>
+    </main>
+  </div>
+  <div class="modal-back" id="assetModal">
+    <form class="modal" id="assetForm">
+      <h3>Add asset</h3><div class="error" id="assetError"></div>
+      <div class="field"><label for="tag">Asset tag</label><input id="tag" required></div>
+      <div class="field"><label for="name">Name</label><input id="name" required></div>
+      <div class="field"><label for="category">Category</label><input id="category" required></div>
+      <div class="field"><label for="serial">Serial number</label><input id="serial"></div>
+      <div class="field"><label for="notes">Notes</label><textarea id="notes" maxlength="500"></textarea></div>
+      <div class="modal-actions"><button type="button" class="btn-light" id="cancelAsset">Cancel</button><button class="btn btn-auto" id="saveAsset">Save asset</button></div>
+    </form>
+  </div>
+  <div class="modal-back" id="assignModal">
+    <form class="modal" id="assignForm">
+      <h3>Assign asset</h3><div class="error" id="assignError"></div>
+      <div class="field"><label for="assignee">Employee</label><select id="assignee" required></select></div>
+      <div class="modal-actions"><button type="button" class="btn-light" id="cancelAssign">Cancel</button><button class="btn btn-auto" id="saveAssign">Assign</button></div>
+    </form>
+  </div>
+  <script src="/js/layout.js"></script>
+  <script src="/js/assets.js"></script>
+</body>
+</html>

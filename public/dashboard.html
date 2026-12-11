@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>StaffHub | Dashboard</title>
+  <link rel="stylesheet" href="/css/style.css">
+</head>
+<body>
+  <div class="app">
+    <aside class="sidebar" id="sidebar"></aside>
+    <main class="main">
+      <header class="topbar" id="topbar"></header>
+      <section class="cards" id="cards"></section>
+      <section class="panel">
+        <h3>Today in StaffHub</h3>
+        <p id="summary">Loading your workforce summary...</p>
+      </section>
+      <section class="panel">
+        <h3>Change password</h3>
+        <p>Use your current password to set a new password. It must be at least 8 characters long.</p>
+        <form id="changePasswordForm" style="margin-top:16px">
+          <div class="grid2">
+            <div class="field"><label for="currentPassword">Current password</label><input id="currentPassword" type="password" autocomplete="current-password" required></div>
+            <div class="field"><label for="newPassword">New password</label><input id="newPassword" type="password" autocomplete="new-password" minlength="8" required></div>
+            <div class="field"><label for="confirmPassword">Confirm new password</label><input id="confirmPassword" type="password" autocomplete="new-password" minlength="8" required></div>
+          </div>
+          <button class="btn btn-auto">Change password</button>
+        </form>
+      </section>
+    </main>
+  </div>
+  <script src="/js/layout.js"></script>
+  <script src="/js/dashboard.js"></script>
+</body>
+</html>
